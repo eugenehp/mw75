@@ -3,6 +3,7 @@ name          = "mw75"
 version       = "0.0.9"
 edition       = "2021"
 description   = "Rust client for MW75 Neuro EEG headphones over BLE + RFCOMM using webbluetooth"
+readme        = "README.md"
 keywords      = ["exg", "eeg", "mw75", "neuro", "bci"]
 authors       = ["Eugene Hauptmann"]
 license       = "GPL-3.0"
