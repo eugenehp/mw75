@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+The Bluetooth layer is one module, so a `webbluetooth` version is one file.
+
+### Changed
+
+- **Breaking for `default-features = false`: the `webbluetooth` version is a
+  feature, `wb-006`** (on by default). Library-only builds add it:
+  `mw75 = { version = "…", default-features = false, features = ["wb-006"] }`.
+  Without any `wb-*` feature the build stops and says which to enable. With
+  several, the newest wins, as Cargo's features have to add up.
+- **`src/ble/`**: every `webbluetooth` call now goes through it, and
+  `mw75_client` names no `webbluetooth` type. `ble/mod.rs` states the contract
+  and picks the implementation; `ble/wb006.rs` is 0.0.6. A new version is a
+  `wb-*` feature, renamed dependencies, and one new file, with the compiler
+  checking it against the client.
+
+### Added
+
+- **`mw75::webbluetooth`**:
+  the crates this one is built against, re-exported. Use them rather than a
+  dependency of your own, so there is only ever one copy and one BLE session.
+
 ## 0.0.8 — 2026-10-15
 
 ### BLE moves from `btleplug` to `webbluetooth`

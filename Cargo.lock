@@ -1050,7 +1050,7 @@ dependencies = [
  "cesu8",
  "cfg-if",
  "combine",
- "jni-sys",
+ "jni-sys 0.3.1",
  "log",
  "thiserror 1.0.69",
  "walkdir",
@@ -1059,9 +1059,31 @@ dependencies = [
 
 [[package]]
 name = "jni-sys"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8eaf4bc02d17cbdd7ff4c7438cafcdf7fb9a4613313ad11b4f8fefe7d3fa0130"
+checksum = "41a652e1f9b6e0275df1f15b32661cf0d4b78d4d87ddec5e0c3c20f097433258"
+dependencies = [
+ "jni-sys 0.4.1",
+]
+
+[[package]]
+name = "jni-sys"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2"
+dependencies = [
+ "jni-sys-macros",
+]
+
+[[package]]
+name = "jni-sys-macros"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264"
+dependencies = [
+ "quote",
+ "syn 2.0.117",
+]
 
 [[package]]
 name = "jobserver"
@@ -1075,11 +1097,12 @@ dependencies = [
 
 [[package]]
 name = "js-sys"
-version = "0.3.91"
+version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b49715b7073f385ba4bc528e5747d02e66cb39c6146efb66b781f131f0fb399c"
+checksum = "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
 dependencies = [
- "once_cell",
+ "cfg-if",
+ "futures-util",
  "wasm-bindgen",
 ]
 
@@ -1259,7 +1282,7 @@ dependencies = [
 
 [[package]]
 name = "mw75"
-version = "0.0.8"
+version = "0.0.9"
 dependencies = [
  "anyhow",
  "bluer",
@@ -1290,7 +1313,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2076a31b7010b17a38c01907c45b945e8f11495ee4dd588309718901b1f7a5b7"
 dependencies = [
  "bitflags 2.11.0",
- "jni-sys",
+ "jni-sys 0.3.1",
  "log",
  "ndk-sys",
  "num_enum",
@@ -1309,7 +1332,7 @@ version = "0.5.0+25.2.9519653"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c196769dd60fd4f363e11d948139556a344e79d451aeb2fa2fd040738ef7691"
 dependencies = [
- "jni-sys",
+ "jni-sys 0.3.1",
 ]
 
 [[package]]
@@ -1363,9 +1386,9 @@ dependencies = [
 
 [[package]]
 name = "num_enum"
-version = "0.7.5"
+version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1207a7e20ad57b847bbddc6776b968420d38292bbfe2089accff5e19e82454c"
+checksum = "5d0bca838442ec211fa11de3a8b0e0e8f3a4522575b5c4c06ed722e005036f26"
 dependencies = [
  "num_enum_derive",
  "rustversion",
@@ -1373,9 +1396,9 @@ dependencies = [
 
 [[package]]
 name = "num_enum_derive"
-version = "0.7.5"
+version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff32365de1b6743cb203b710788263c44a03de03802daf96092f2da4fe6ba4d7"
+checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1474,12 +1497,6 @@ checksum = "6951b4e8bf21c8193da321bcce9c9dd2e13c858fe078bf9054a288b419ae5d6e"
 dependencies = [
  "byteorder",
 ]
-
-[[package]]
-name = "once_cell"
-version = "1.21.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "once_cell_polyfill"
@@ -2213,6 +2230,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "syn"
+version = "3.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
 name = "synstructure"
 version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2403,18 +2431,18 @@ dependencies = [
 
 [[package]]
 name = "toml_datetime"
-version = "1.0.0+spec-1.1.0"
+version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32c2555c699578a4f59f0cc68e5116c8d7cabbd45e1409b989d4be085b53f13e"
+checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
 dependencies = [
  "serde_core",
 ]
 
 [[package]]
 name = "toml_edit"
-version = "0.25.4+spec-1.1.0"
+version = "0.25.21+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7193cbd0ce53dc966037f54351dbbcf0d5a642c7f0038c382ef9e677ce8c13f2"
+checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
 dependencies = [
  "indexmap",
  "toml_datetime",
@@ -2424,9 +2452,9 @@ dependencies = [
 
 [[package]]
 name = "toml_parser"
-version = "1.0.9+spec-1.1.0"
+version = "1.1.7+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "702d4415e08923e7e1ef96cd5727c0dfed80b4d2fa25db9647fe5eb6f7c5a4c4"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
 dependencies = [
  "winnow",
 ]
@@ -2548,12 +2576,11 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen"
-version = "0.2.114"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6532f9a5c1ece3798cb1c2cfdba640b9b3ba884f5db45973a6f442510a87d38e"
+checksum = "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
 dependencies = [
  "cfg-if",
- "once_cell",
  "rustversion",
  "wasm-bindgen-macro",
  "wasm-bindgen-shared",
@@ -2561,23 +2588,20 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-futures"
-version = "0.4.64"
+version = "0.4.80"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9c5522b3a28661442748e09d40924dfb9ca614b21c00d3fd135720e48b67db8"
+checksum = "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501"
 dependencies = [
- "cfg-if",
- "futures-util",
  "js-sys",
- "once_cell",
+ "tokio",
  "wasm-bindgen",
- "web-sys",
 ]
 
 [[package]]
 name = "wasm-bindgen-macro"
-version = "0.2.114"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "18a2d50fcf105fb33bb15f00e7a77b772945a2ee45dcf454961fd843e74c18e6"
+checksum = "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9"
 dependencies = [
  "quote",
  "wasm-bindgen-macro-support",
@@ -2585,22 +2609,22 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-macro-support"
-version = "0.2.114"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03ce4caeaac547cdf713d280eda22a730824dd11e6b8c3ca9e42247b25c631e3"
+checksum = "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a"
 dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.10",
  "wasm-bindgen-shared",
 ]
 
 [[package]]
 name = "wasm-bindgen-shared"
-version = "0.2.114"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75a326b8c223ee17883a4251907455a2431acc2791c98c26279376490c378c16"
+checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
 ]
@@ -2641,9 +2665,9 @@ dependencies = [
 
 [[package]]
 name = "web-sys"
-version = "0.3.91"
+version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "854ba17bb104abfb26ba36da9729addc7ce7f06f5c0f90f3c391f8461cca21f9"
+checksum = "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
@@ -2651,7 +2675,9 @@ dependencies = [
 
 [[package]]
 name = "webbluetooth"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "528f430d3299d5451051e0fe5631c41e6626ed5599cafa85e058e8c3a3268726"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -2666,7 +2692,9 @@ dependencies = [
 
 [[package]]
 name = "webbluetooth-android"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ea160257c69b046b6cf24e3ff189f67e9151b948fb7f28244f0d6590a559f5b"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -2676,7 +2704,9 @@ dependencies = [
 
 [[package]]
 name = "webbluetooth-apple"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "03931b0f89ac758e582b2134aa0aa8ef7aa08918be6f01f90ceb8f13853b5dd6"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -2686,7 +2716,9 @@ dependencies = [
 
 [[package]]
 name = "webbluetooth-core"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e295875730a711568d8174cf10a86c03af3555ce86b83837523a7294bb5e75a"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -2696,7 +2728,9 @@ dependencies = [
 
 [[package]]
 name = "webbluetooth-linux"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9201407a336dfc4f36b7733c28574f78d1122efe2706b4df461450278c5c9515"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -2707,14 +2741,18 @@ dependencies = [
 
 [[package]]
 name = "webbluetooth-wasm"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ddc1d152ca8807a198f76ec03b0c83f7120c3c30401d68cbd3ed3d021c23636"
 dependencies = [
  "webbluetooth-core",
 ]
 
 [[package]]
 name = "webbluetooth-windows"
-version = "0.0.4"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1875c7e685152f721285a9c59835cfa0150864fb13780ce6ff5f554f1d1bb0f2"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -3115,9 +3153,9 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
 name = "winnow"
-version = "0.7.15"
+version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945"
+checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
 ]
@@ -3235,1259 +3273,3 @@ name = "zmij"
 version = "1.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
-
-[[patch.unused]]
-name = "rlx"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-autodiff"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-compile"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-coreml"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-cpu"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-cuda"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-dduf"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-distributed"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-driver"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-flow"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-fusion"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gguf"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gpu-dispatch"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gpu-host"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gpu-kernels"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-ir"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-macros"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-metal"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-mlx"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-mlx-io"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-mlx-sys"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-nemo"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-onnx-import"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-onnx-proto"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-opt"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-pkg"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-rocm"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-runtime"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-tensor"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-text"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-torch-ckpt"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-umap"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-unfuse"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-wgpu"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlxsl"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "kitten_tts_mini_rlx"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-assets"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-autodiff"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-bert"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-bioclip2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-bonsai"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-chatterbox"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-cli"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-clinicalbert"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-cohere"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-compile"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-conformer-ctc"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-coreml"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-cpu"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-cuda"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-dac"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-dduf"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-diamond"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-diarize"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-dinov2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-dinov3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-distributed"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-driver"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-embed"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-encodec"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-f0"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-f5tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fara"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fft"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fireredaudio"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-florence2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-flow"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-flux2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-funasr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fusion"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gemma"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-gepard"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-gguf"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gpu-dispatch"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gpu-host"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-gpu-kernels"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-granite"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-hoct"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-hy-mt"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-inflect-nano"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ir"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-jina-ocr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-kittentts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-kokoro"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-kyutai-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-lfm"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-lfm-vl"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llada2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llama-base"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llama32"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llama4"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-locateanything"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-luxtts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-macros"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-maya1"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-melotts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-metal"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-metavoice"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mimi"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-minicpm5"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-minimax"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-miotts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-miratts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mistral"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mistral-vl"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mllama"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mlx"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-mlx-io"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-mlx-sys"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-models"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-models-core"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-moonshine"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-moshi"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-moss-nano"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nanbeige"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nanocodec"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nanowakeword"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nemo"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-nemotron"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nemotron-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-neutrino"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-neutts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nllb"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nomic"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ocr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-omnicoder"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-onnx-import"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-onnx-proto"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-openwakeword"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-opt"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-orpheus"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-parlertts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-phi"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-piper"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-pkg"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-pocket-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-porcupine"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3-vl"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen35"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-rocm"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-runtime"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-s1"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam-ir"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sesame"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-soprano"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ssm"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-styletts2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-supertonic"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ten-vad"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ten-vad-core"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tensor"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-text"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-timesfm3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tiny-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tinyllama"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-torch-ckpt"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-translategemma"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-trellis2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tts-bench"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-umap"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-unfuse"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-uni2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-unlimited-ocr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vad"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vibevoice-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vision"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vjepa2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vlm-base"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voice-gender"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voxrt"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voxtral"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voxtral-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wake"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wakeword"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wakeword-core"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wav2vec2-bert"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wespeaker"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wgpu"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "rlx-whisper"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-xcodec"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-zipvoice"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-zonos"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlxsl"
-version = "0.2.17"
-
-[[patch.unused]]
-name = "kitten_tts_mini_rlx"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-assets"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-bert"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-bioclip2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-bonsai"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-chatterbox"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-cli"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-clinicalbert"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-cohere"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-conformer-ctc"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-dac"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-diamond"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-diarize"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-dinov2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-dinov3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-embed"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-encodec"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-f0"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-f5tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fara"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fft"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-fireredaudio"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-florence2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-flux2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-funasr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-gemma"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-gepard"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-granite"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-hoct"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-hy-mt"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-inflect-nano"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-jina-ocr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-kittentts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-kokoro"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-kyutai-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-lfm"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-lfm-vl"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llada2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llama-base"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llama32"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-llama4"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-locateanything"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-luxtts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-maya1"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-melotts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-metavoice"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mimi"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-minicpm5"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-minimax"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-miotts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-miratts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mistral"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mistral-vl"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-mllama"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-models"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-models-core"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-moonshine"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-moshi"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-moss-nano"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nanbeige"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nanocodec"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nanowakeword"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nemotron"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nemotron-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-neutrino"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-neutts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nllb"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-nomic"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ocr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-omnicoder"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-openwakeword"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-orpheus"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-parlertts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-phi"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-piper"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-pocket-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-porcupine"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen3-vl"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-qwen35"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-s1"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam-ir"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sam3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-sesame"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-soprano"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ssm"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-styletts2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-supertonic"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ten-vad"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-ten-vad-core"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-timesfm3"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tiny-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tinyllama"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-translategemma"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-trellis2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-tts-bench"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-uni2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-unlimited-ocr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vad"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vibevoice-asr"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vision"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vjepa2"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-vlm-base"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voice-gender"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voxrt"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voxtral"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-voxtral-tts"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wake"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wakeword"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wakeword-core"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wav2vec2-bert"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-wespeaker"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-whisper"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-xcodec"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-zipvoice"
-version = "0.2.16"
-
-[[patch.unused]]
-name = "rlx-zonos"
-version = "0.2.16"

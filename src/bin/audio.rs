@@ -14,11 +14,23 @@
 //!
 //! Supported formats: MP3, WAV, FLAC, OGG/Vorbis
 
+#[cfg(target_os = "linux")]
 use anyhow::Result;
+#[cfg(target_os = "linux")]
 use log::info;
 
+#[cfg(target_os = "linux")]
 use mw75::audio::{AudioConfig, Mw75Audio};
 
+// `mw75::audio` drives BlueZ (A2DP pairing + PulseAudio/PipeWire routing), so
+// it only exists on Linux; elsewhere this binary just says so.
+#[cfg(not(target_os = "linux"))]
+fn main() {
+    eprintln!("mw75-audio needs Linux: it pairs and routes audio through BlueZ.");
+    std::process::exit(1);
+}
+
+#[cfg(target_os = "linux")]
 #[tokio::main]
 async fn main() -> Result<()> {
     mw75::logging::init("info");

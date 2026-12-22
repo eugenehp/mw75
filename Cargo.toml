@@ -1,6 +1,6 @@
 [package]
 name          = "mw75"
-version       = "0.0.8"
+version       = "0.0.9"
 edition       = "2021"
 description   = "Rust client for MW75 Neuro EEG headphones over BLE + RFCOMM using webbluetooth"
 keywords      = ["exg", "eeg", "mw75", "neuro", "bci"]
@@ -40,12 +40,12 @@ required-features = ["rfcomm"]
 [[bin]]
 name = "ble-probe"
 path = "src/bin/ble_probe.rs"
-required-features = ["rfcomm"]
+required-features = ["rfcomm", "wb-006"]
 
 [[bin]]
 name = "rfcomm-probe"
 path = "src/bin/rfcomm_probe.rs"
-required-features = ["rfcomm"]
+required-features = ["rfcomm", "wb-006"]
 
 # ── Features ──────────────────────────────────────────────────────────────────
 #
@@ -62,8 +62,20 @@ required-features = ["rfcomm"]
 #   cargo build --features rfcomm,audio         # everything
 #   cargo build --no-default-features           # library only
 
+# wb-006 (default) — the webbluetooth version the BLE layer is built against
+# (`webbluetooth` 0.0.6). One `wb-*` feature per supported version; each selects
+# its own file under `src/ble/`. Exactly one is needed — with none, the build
+# stops and says so — and with more than one, the newest wins, since features
+# have to add up rather than conflict. To support a new version: add `wb-007`
+# and its renamed dependencies, and `src/ble/wb007.rs` behind it.
+#
+# Library consumers keep the BLE version when opting out of defaults:
+#
+#   mw75 = { version = "...", default-features = false, features = ["wb-006"] }
+
 [features]
-default = ["tui"]
+default = ["tui", "wb-006"]
+wb-006  = ["dep:webbluetooth"]
 tui     = ["dep:ratatui", "dep:crossterm"]
 audio   = ["dep:bluer", "dep:rodio", "dep:tokio-stream"]
 rfcomm  = ["dep:bluer", "dep:objc2", "dep:objc2-foundation", "dep:objc2-io-bluetooth", "dep:windows"]
@@ -74,7 +86,10 @@ rfcomm  = ["dep:bluer", "dep:objc2", "dep:objc2-foundation", "dep:objc2-io-bluet
 # `uuid` lets the `Uuid` constants in `protocol.rs` name attributes directly;
 # `unrestricted` is needed to enumerate every service on the device and to
 # match on manufacturer data without naming a company identifier up front.
-webbluetooth = { version = "0.0.4", path = "../webbluetooth/crates/webbluetooth", features = ["uuid", "unrestricted"] }
+# Optional only so that a `wb-*` feature can choose it; see [features]. A
+# later version is added alongside under its own name, e.g.
+#   webbluetooth_007 = { package = "webbluetooth", version = "0.0.7", features = ["uuid"], optional = true }
+webbluetooth = { version = "0.0.6", features = ["uuid", "unrestricted"], optional = true }
 tokio      = { version = "1", features = ["full"] }
 uuid       = { version = "1", features = ["v4"] }
 futures    = "0.3"

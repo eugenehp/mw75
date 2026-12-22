@@ -421,3 +421,13 @@ Architecture follows [muse-rs](https://github.com/eugenehp/muse-rs) by Eugene Ha
 ## License
 
 [GPL-3.0](LICENSE)
+
+## webbluetooth version
+
+> **Or use this crate's copy.** `mw75::webbluetooth` is the `webbluetooth` this crate is built against;
+> reaching it through here rather than a dependency of your own means there is
+> only ever one. Which version it is is a feature, `wb-006` (on by default) —
+> with `default-features = false`, add `features = ["wb-006"]`. All Bluetooth
+> calls go through `src/ble/`, so a new `webbluetooth` is a new `wb-*` feature
+> and one new file there.
+
